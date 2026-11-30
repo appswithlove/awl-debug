@@ -49,16 +49,16 @@ Requires API 25 (Android 7.1). All artifacts are on [Maven Central](https://cent
 
 ```kotlin
 dependencies {
-    debugImplementation("com.appswithlove.debug:debug:2.0.2")
-    releaseImplementation("com.appswithlove.debug:debug-no-op:2.0.2")
+    debugImplementation("com.appswithlove.debug:debug:2.0.3")
+    releaseImplementation("com.appswithlove.debug:debug-no-op:2.0.3")
 }
 ```
 
 `debug-no-op` has the same API with empty bodies, so app code stays identical for both build types. Every additional build type needs its own line, otherwise it has neither artifact and fails to compile. Rule of thumb: `debug` for builds that stay inside the team, `debug-no-op` for anything that leaves the building:
 
 ```kotlin
-stagingImplementation("com.appswithlove.debug:debug:2.0.2")
-qaImplementation("com.appswithlove.debug:debug-no-op:2.0.2")
+stagingImplementation("com.appswithlove.debug:debug:2.0.3")
+qaImplementation("com.appswithlove.debug:debug-no-op:2.0.3")
 ```
 
 ### iOS
@@ -145,7 +145,7 @@ UIKit apps without a SwiftUI root call `AWLDebugTool.install(in: windowScene)` i
 | Deeplinks | `DevModulesConfig(deeplinks =, deeplinkHandler =)` | `AWLDebugTool.start(deeplinks:)` | empty |
 | FCM push token | `DevModulesConfig(fcmTokenProvider =)` | `includeDebugTool(fcmToken:)` | none |
 | Screen recording | `DevModulesConfig(screenRecording =)` | `config.screenRecording` | off, 5 min |
-| Version overlay | `DevModulesConfig(showVersionOverlay =)` | `config.showVersionOverlay` | `true` |
+| Version overlay | `DevModulesConfig(showVersionOverlay =)` | `config.showVersionOverlay` | Android off, iOS on |
 | Hide a module | `DevModulesConfig(show…Module = false)` for every module | `showSessionModule`, `showFCMPushTokenModule` | all shown |
 | Custom sections | `DevSheet(customModules =)` | `includeDebugTool(customView:)` | none |
 | App groups for Clear App Data | | `config.appGroupIdentifiers` | empty |
