@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- Android: the version overlay is off by default. Turn it on with `DevModulesConfig(showVersionOverlay = true)` or the "Show version overlay" switch in App Info.
+
 ## 2.0.2
 
 - iOS: WebSockets stay connected. The Network module loaded every request through its `URLProtocol`, including `URLSessionWebSocketTask`, which dropped the connection with `NSURLErrorDomain -1005`. WebSockets, Server-Sent Events (`Accept: text/event-stream`), download tasks and upload tasks above 1 MB or with a streamed body now go to the system untouched; the list shows them from their metadata once they finish, without bodies. See [WebSockets and streams on iOS](README.md#websockets-and-streams-on-ios). Apps that marked such requests with `AWLDebugExtensions.excludeFromCapture` as a workaround can remove it.
