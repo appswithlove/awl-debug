@@ -20,7 +20,7 @@ data class DevModulesConfig(
     /** "Clear App Data" resets the app to a fresh install after a confirmation. */
     val showClearAppDataModule: Boolean = true,
     /** Default of the "Show version overlay" switch; testers can change it on the device. */
-    val showVersionOverlay: Boolean = true,
+    val showVersionOverlay: Boolean = false,
     /**
      * Opens deeplinks fired from the panel, for example with the app's navigator. `null` starts an
      * `ACTION_VIEW` intent for the app's package. With a handler, forward launch intents to
